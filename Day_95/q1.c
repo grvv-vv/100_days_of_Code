@@ -1,0 +1,48 @@
+/*Q145: Return a structure containing top student's details from a function.
+
+
+Sample Test Cases:
+Input 1:
+3
+Asha 101 88
+Ravi 102 95
+John 103 72
+Output 1:
+Top Student: Ravi | Roll: 102 | Marks: 95.00
+
+*/
+
+#include <stdio.h>
+
+struct Student {
+    char name[50];
+    int roll_no;
+    float marks;
+};
+
+struct Student getTopStudent(struct Student arr[], int n) {
+    int topIdx = 0;
+    for (int i = 1; i < n; i++) {
+        if (arr[i].marks > arr[topIdx].marks) {
+            topIdx = i;
+        }
+    }
+    return arr[topIdx];
+}
+
+int main() {
+    int n;
+    printf("Enter number of students: ");
+    if (scanf("%d", &n) != 1 || n <= 0) return 1;
+
+    struct Student students[n];
+    for (int i = 0; i < n; i++) {
+        printf("Enter details for student %d (Name Roll Marks): ", i + 1);
+        scanf("%49s %d %f", students[i].name, &students[i].roll_no, &students[i].marks);
+    }
+
+    struct Student topper = getTopStudent(students, n);
+    printf("\nTop Student: %s | Roll: %d | Marks: %.2f\n", topper.name, topper.roll_no, topper.marks);
+
+    return 0;
+}
